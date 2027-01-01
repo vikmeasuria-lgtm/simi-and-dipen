@@ -240,7 +240,7 @@ footer .script{font-size:30px}
   <div><dt>Staying over</dt><dd>We’re holding rooms at the hotel for Thursday, Friday and Saturday nights. Please book by 1 June.</dd></div>
   <div><dt>Access</dt><dd>Every venue is step-free. If a seat near the front or anything else would help, tell us in your note.</dd></div>
   </dl><div class="ask"><h3>Anything else?</h3><p class="soft" id="asked">Ask us here. We’ll answer on WhatsApp.</p><button type="button" class="btn" id="askb">Ask a question</button></div></section>
- <footer><p class="script">Simi &amp; Dipen</p><button class="link" id="again">Watch the film</button><p class="sample">This is a preview. Names, dates and places are samples, and nothing you send leaves your phone.</p></footer>
+ <footer><p class="script">Simi &amp; Dipen</p><button class="link" id="again">Watch the film</button><p class="sample">This is a preview. Names, dates and places are samples, and nothing you send leaves your phone. <a href="portal/">See the couple’s side</a></p></footer>
 </main>
 <nav id="bar" aria-label="Invitation"><a href="#dates">Dates</a><a href="#e0">Events</a><a href="#reply" id="tabr">Reply</a></nav>
 <dialog id="rs" aria-labelledby="rt"><div class="top"><button type="button" class="link" id="rb">Back</button><p id="rp" aria-live="polite"></p><button type="button" class="link" id="rx">Close</button></div><div class="body" id="rbody"></div><div class="foot" id="rfoot"></div></dialog>
@@ -248,24 +248,37 @@ footer .script{font-size:30px}
 <dialog id="cal" aria-labelledby="ct"><h3 id="ct"></h3><p class="soft" id="cs"></p><div id="cb"></div><p id="cm" role="status"></p><button class="link" id="cx">Close</button></dialog>
 <script>
 {
-const $=s=>document.querySelector(s),people=['Asha','Ravi','Maya'];
+const $=s=>document.querySelector(s);
+/* a family's own link carries a long random code; in the sample, its details are on this device */
+const TK=(location.hash.match(/^#f=([a-z0-9]{8,})$/)||[])[1],PK='sd-portal-1',book=()=>{try{return JSON.parse(localStorage.getItem(PK))}catch{return null}},B=TK&&book(),FM=B?.families?.find(f=>f.token===TK&&f.st==='ok'),gone=!!(B&&!FM);
+const edit=f=>{const b=book(),x=b?.families?.find(y=>y.token===TK);if(!x)return;f(x,b);try{localStorage.setItem(PK,JSON.stringify(b))}catch{}};
+const people=FM?FM.people.map(p=>p.n):['Asha','Ravi','Maya'],solo=people.length===1,list=l=>l.length<2?l.join(''):l.slice(0,-1).join(', ')+' and '+l[l.length-1];
+const ck=t=>{const[H,M]=t.split(':').map(Number);return t==='00:00'?'Midnight':`${H%12||12}.${String(M).padStart(2,'0')}${H<12?'am':'pm'}`};
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const E=[
+let E=[
 {n:'Mehndi',l:'Henna, good food and an easy evening in the garden.',day:'Thursday 19 August',d:'20270819',s:'1600',e:'2100',v:'The Walled Garden',w:'Something bright, and flat shoes for the grass',t:[['4.00pm','Arrivals and henna'],['6.30pm','Supper'],['9.00pm','Ends']]},
 {n:'Sangeet',l:'A night of music and dancing. Our families perform first, then the floor is yours.',day:'Friday 20 August',d:'20270820',s:'1830',e:'2400',v:'The Glass Barn',w:'Colour, sparkle and shoes you can dance in',t:[['6.30pm','Arrivals and drinks'],['7.30pm','Performances'],['8.30pm','Dinner, then dancing'],['Midnight','Ends']]},
 {n:'Wedding',l:'The ceremony lasts about two and a half hours. You don’t need to know the customs.',day:'Saturday 21 August',d:'20270821',s:'0930',e:'1500',v:'Long Meadow House',w:'Indian outfits or smart formal, whichever you like',t:[['9.30am','Arrivals and breakfast'],['10.30am','Ceremony begins'],['1.00pm','Lunch'],['3.00pm','Free until the reception at 6.00pm']]},
 {n:'Reception',l:'Dinner, a few speeches and one last dance.',day:'Saturday 21 August',d:'20270821',s:'1800',e:'2430',v:'Long Meadow House',w:'Black tie or evening dress',t:[['6.00pm','Arrivals and drinks'],['7.00pm','Dinner'],['8.30pm','Speeches and first dance'],['12.30am','Ends']]}];
-$('#glance').innerHTML=E.map((e,i)=>`<a href="#e${i}"><b>${e.n}<i aria-hidden="true">↓</i></b><span>${e.day.replace(/(\w{3})\w*day (\d+) August/,'$1 $2 Aug')},<br> <span class="soft">${e.t[0][0]}</span></span></a>`).join('');
-$('#events').innerHTML=E.map((e,i)=>`<article class="ev" id="e${i}"><div class="art"><img loading="lazy" src="e${i}l.webp" alt=""><img class="c" loading="lazy" src="e${i}c.webp" alt=""></div><div><h3>${e.n}</h3><p class="date">${e.day}</p><p class="line">${e.l}</p><ol class="times">${e.t.map(t=>`<li><b>${t[0]}</b><span>${t[1]}</span></li>`).join('')}</ol><dl class="facts"><div><dt>Where</dt><dd>${e.v}</dd></div><div><dt>Wear</dt><dd>${e.w}</dd></div></dl><div class="row"><button class="btn main" data-cal="${i}">Add to calendar</button><button class="btn" data-map="${i}">Directions</button></div></div></article>`).join('');
+E.forEach((e,i)=>e.a=i);
+if(FM){const ev=B.events.filter(e=>FM.inv.includes(e.id)).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start));
+ E=ev.map(e=>{const s=e.start.replace(':',''),f=(e.end||e.start).replace(':','');return{id:e.id,a:e.art,n:e.name,l:e.line,day:new Date(e.date+'T12:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}).replace(',',''),d:e.date.replace(/-/g,''),s,e:f<s?String(+f.slice(0,2)+24)+f.slice(2):f,v:[e.venue,e.addr].filter(Boolean).join(', '),w:e.wear,t:[...(e.times[0]?.[0]===e.start?[]:[[ck(e.start),'Starts']]),...e.times.map(t=>[ck(t[0]),t[1]])]}})}
+const safe=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),EV=E.map(e=>({...e,n:safe(e.n),l:safe(e.l),v:safe(e.v),w:safe(e.w),t:e.t.map(t=>[t[0],safe(t[1])])}));
+{const nm=FM?(solo?people[0]:FM.name):'Mehta family',fa=/family$/i.test(nm);$('#gate .for').replaceChildren(fa?'For the ':'For ',document.createElement('br'),nm);$('.hero h1').textContent='Dear '+nm;$('#ask .lead').textContent=(solo?people[0]:list(people))+', please let us know by 1 July.';
+ if(E.length){const D=x=>new Date(+x.slice(0,4),x.slice(4,6)-1,+x.slice(6)),a=D(E[0].d),b=D(E[E.length-1].d),m=x=>x.toLocaleDateString('en-GB',{month:'long'}),h=$('#dates h2');h.replaceChildren(+a===+b?a.getDate()+'':a.getMonth()===b.getMonth()?`${a.getDate()} to ${b.getDate()}`:`${a.getDate()} ${m(a)} to ${b.getDate()}`,document.createElement('br'),m(b)+' '+b.getFullYear())}
+ if(gone||!E.length){$('#gate .for').textContent='This link isn’t in use any more';$('#gate .tap').textContent='Please open the newest one from Simi and Dipen, or ask them to send it again.';document.querySelectorAll('#gate button,#gate small').forEach(x=>x.hidden=true)}}
+$('#glance').innerHTML=EV.map((e,i)=>`<a href="#e${i}"><b>${e.n}<i aria-hidden="true">↓</i></b><span>${e.day.replace(/(\w{3})\w*day (\d+) (\w{3})\w*/,'$1 $2 $3')},<br> <span class="soft">${e.t[0][0]}</span></span></a>`).join('');
+$('#events').innerHTML=EV.map((e,i)=>`<article class="ev" id="e${i}"><div class="art"><img loading="lazy" src="e${e.a}l.webp" alt=""><img class="c" loading="lazy" src="e${e.a}c.webp" alt=""></div><div><h3>${e.n}</h3><p class="date">${e.day}</p><p class="line">${e.l}</p><ol class="times">${e.t.map(t=>`<li><b>${t[0]}</b><span>${t[1]}</span></li>`).join('')}</ol><dl class="facts"><div><dt>Where</dt><dd>${e.v}</dd></div><div><dt>Wear</dt><dd>${e.w}</dd></div></dl><div class="row"><button class="btn main" data-cal="${i}">Add to calendar</button><button class="btn" data-map="${i}">Directions</button></div></div></article>`).join('');
 const bar=$('#bar'),tabs=[...bar.children],secs=['#dates','#events','#reply'].map($),vis=new Map;
 const seen=new IntersectionObserver(x=>{for(const o of x)vis.set(o.target,o.isIntersecting);bar.classList.toggle('off',!!vis.get($('#top')));let a=-1;secs.forEach((q,i)=>{if(vis.get(q))a=i});tabs.forEach((t,i)=>i===a?t.setAttribute('aria-current','true'):t.removeAttribute('aria-current'))},{rootMargin:'-45% 0px -50% 0px'});
 bar.classList.add('off');[$('#top'),...secs].forEach(q=>seen.observe(q));
-const days=Math.ceil((new Date(2027,7,19)-new Date())/864e5);if(days>0)$('#count').textContent=days+(days===1?' day to go':' days to go');
+const days=Math.ceil(((E.length?new Date(+E[0].d.slice(0,4),E[0].d.slice(4,6)-1,+E[0].d.slice(6)):new Date())-new Date())/864e5);if(days>0)$('#count').textContent=days+(days===1?' day to go':' days to go');
 const io=new IntersectionObserver(x=>x.forEach(o=>{if(o.isIntersecting){o.target.classList.add('on');io.unobserve(o.target)}}),{threshold:.55});
 document.querySelectorAll('.art').forEach(a=>still?a.classList.add('on'):io.observe(a));
 
-/* calendar: UK summer time is one hour ahead of UTC */
-const utc=(d,t)=>new Date(Date.UTC(+d.slice(0,4),d.slice(4,6)-1,+d.slice(6),+t.slice(0,2)-1,+t.slice(2))).toISOString().replace(/[-:]|\.\d+/g,'');
+/* calendar: UK time, summer or winter */
+const ukOff=u=>(+new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',hour:'2-digit',hourCycle:'h23'}).format(u)-new Date(u).getUTCHours()+24)%24*36e5,ukT=(d,t)=>{const u=Date.UTC(+d.slice(0,4),d.slice(4,6)-1,+d.slice(6),+t.slice(0,2),+t.slice(2));return new Date(u-ukOff(u-36e5))};
+const utc=(d,t)=>ukT(d,t).toISOString().replace(/[-:]|\.\d+/g,'');
 const info=e=>`${e.t.map(t=>t[0]+'  '+t[1]).join('\n')}\n\nWear: ${e.w}`,tt=e=>`Simi & Dipen: ${e.n}`;
 const esc=s=>s.replace(/\\/g,'\\\\').replace(/([,;])/g,'\\$1').replace(/\n/g,'\\n');
 const ics=l=>['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Simi and Dipen//Invitation//EN','CALSCALE:GREGORIAN',...l.flatMap(e=>['BEGIN:VEVENT',`UID:${e.n.toLowerCase()}-${e.d}@simi-and-dipen`,`DTSTAMP:${utc('20270101','1200')}`,`DTSTART:${utc(e.d,e.s)}`,`DTEND:${utc(e.d,e.e)}`,`SUMMARY:${esc(tt(e))}`,`LOCATION:${esc(e.v)}`,`DESCRIPTION:${esc(info(e))}`,'BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:-P1D',`DESCRIPTION:${esc(tt(e))}`,'END:VALARM','END:VEVENT']),'END:VCALENDAR'].join('\r\n').replace(/[^\r\n]{74}(?=[^\r\n])/g,'$&\r\n ');
@@ -287,45 +300,46 @@ function cal(w){const list=w==='all'?E:w==='yes'?E.filter((e,i)=>(sent||R).who[i
 document.addEventListener('click',e=>{const c=e.target.closest('[data-cal]');if(c)cal(c.dataset.cal);const m=e.target.closest('[data-map]');if(m){$('#ct').textContent=E[m.dataset.map].v;$('#cs').textContent='This opens in Maps once the real venue is added.';$('#cb').innerHTML='';$('#cm').textContent='';$('#cal').showModal()}if(e.target===$('#cal'))$('#cal').close()});
 $('#cx').onclick=()=>$('#cal').close();
 $('#askb').onclick=()=>{$('#qf').hidden=false;$('#qk').hidden=true;$('#qe').textContent='';$('#qt').textContent='Ask us anything';$('#qd').showModal();$('#qq').focus()};$('#qx').onclick=()=>$('#qd').close();
-$('#qs').onclick=()=>{const v=$('#qq').value.trim();if(!v){$('#qe').textContent='Please type your question first.';$('#qq').focus();return}$('#qq').value='';$('#qf').hidden=true;$('#qk').hidden=false;$('#qt').textContent='Question sent';$('#qt').focus();$('#asked').textContent='We have your question. We’ll answer on WhatsApp.';$('#askb').textContent='Ask another'};
+$('#qs').onclick=()=>{const v=$('#qq').value.trim();if(!v){$('#qe').textContent='Please type your question first.';$('#qq').focus();return}edit((f,b)=>b.questions.push({id:b.next++,h:f.id,q:v,a:'',at:Date.now()}));$('#qq').value='';$('#qf').hidden=true;$('#qk').hidden=false;$('#qt').textContent='Question sent';$('#qt').focus();$('#asked').textContent='We have your question. We’ll answer on WhatsApp.';$('#askb').textContent='Ask another'};
 
 /* replies: one question, then only what is needed, then check and send */
 const store=(k,o)=>{try{o===undefined?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(o))}catch{}},load=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
-const fresh=()=>({who:[null,null,null,null],diet:'',note:''}),LAST=E.length+1,rs=$('#rs'),body=$('#rbody'),foot=$('#rfoot');
-let sent=load('ds-sent2'),R=load('ds-draft')||sent||fresh(),step=0,path='some',single=false;
-const names=w=>w.length===people.length?'All of you':w.length?w.map(k=>people[k]).join(' and '):'No one',any=q=>q.who.some(w=>w?.length);
+const fresh=()=>({who:E.map(()=>null),diet:'',note:''}),LAST=E.length+1,rs=$('#rs'),body=$('#rbody'),foot=$('#rfoot');
+const KD='ds-draft'+(TK||''),KS='ds-sent2'+(TK||''),shape=q=>q&&Array.isArray(q.who)&&q.who.length===E.length?q:null;
+let sent=FM?FM.replied?{who:E.map(e=>(FM.rep[e.id]||[]).map(id=>FM.people.findIndex(p=>p.id===id)).filter(k=>k>=0)),diet:FM.diet||'',note:FM.note||''}:null:shape(load(KS)),R=shape(load(KD))||sent||fresh(),step=0,path='some',single=false;
+const names=w=>w.length&&solo?'You’re coming':w.length===people.length?'All of you':w.length?list(w.map(k=>people[k])):solo?'You can’t come':'No one',any=q=>q.who.some(w=>w?.length);
 const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!==undefined)n.textContent=x;return n};
 const btn=(x,f,main)=>{const b=el('button','btn'+(main?' main':''),x);b.type='button';b.onclick=f;return b};
-const PICK=[['Yes, to everything','All of us, all four events','all'],['Yes, to some events','Choose which, and who’s coming','some'],['Sadly, we can’t come','You can leave us a note','none']];
-function picks(box){box.innerHTML='';PICK.forEach(([a,b,k])=>{const x=el('button','pick');x.type='button';x.append(el('b','',a),el('span','',b));x.onclick=()=>{path=k;single=false;if(k!=='some')R.who=E.map(()=>k==='all'?people.map((p,i)=>i):[]);else if(R.who.every(w=>w&&(w.length===people.length))||R.who.every(w=>w&&!w.length))R.who=E.map(()=>null);store('ds-draft',R);go(k==='some'?1:LAST)};box.append(x)})}
+const PICK=[['Yes, to everything',solo?'You’ll be at all of it':'All of us, '+(E.length===1?'the '+E[0].n:E.length===2?'both events':'all '+(['','','','three','four','five','six'][E.length]||E.length)+' events'),'all'],['Yes, to some events',solo?'Choose which ones':'Choose which, and who’s coming','some'],[solo?'Sadly, I can’t come':'Sadly, we can’t come','You can leave us a note','none']];
+function picks(box){box.innerHTML='';PICK.filter(x=>E.length>1||!solo||x[2]!=='some').forEach(([a,b,k])=>{const x=el('button','pick');x.type='button';x.append(el('b','',a),el('span','',b));x.onclick=()=>{path=k;single=false;if(k!=='some')R.who=E.map(()=>k==='all'?people.map((p,i)=>i):[]);else if(R.who.every(w=>w&&(w.length===people.length))||R.who.every(w=>w&&!w.length))R.who=E.map(()=>null);store(KD,R);go(k==='some'?1:LAST)};box.append(x)})}
 picks($('[data-picks]'));
 function summary(ul,q,edit){ul.innerHTML='';E.forEach((e,i)=>{const li=el('li'),d=el('div');d.append(el('b','',e.n),el('span','',names(q.who[i]||[])));li.append(d);if(edit){const b=el('button','link','Change');b.type='button';b.setAttribute('aria-label','Change '+e.n);b.onclick=()=>{single=true;path='some';go(i+1)};li.append(b)}ul.append(li)})}
-function field(id,label,hint){const d=el('div','field'),l=el('label','',label),t=el('textarea');t.id=id;l.htmlFor=id;t.rows=2;t.value=R[id];t.placeholder=hint;t.oninput=()=>{R[id]=t.value;store('ds-draft',R)};d.append(l,t);return d}
+function field(id,label,hint){const d=el('div','field'),l=el('label','',label),t=el('textarea');t.id=id;l.htmlFor=id;t.rows=2;t.value=R[id];t.placeholder=hint;t.oninput=()=>{R[id]=t.value;store(KD,R)};d.append(l,t);return d}
 function head(t,sub){const h=el('h2','',t);h.id='rt';h.tabIndex=-1;body.append(h);if(sub)body.append(el('p','lead',sub));return h}
 function go(n){const was=rs.open;step=n;body.innerHTML='';foot.innerHTML='';$('#rp').textContent=n>0&&n<LAST?`${n} of ${E.length}`:'';$('#rb').style.visibility=n===0||n>LAST?'hidden':'';$('#rx').textContent=n>LAST?'Done':'Close';$('#rx').style.visibility=n>LAST&&!any(R)?'hidden':'';
- if(n===0){const P=pending();head('Will you be there?',P?'':'Asha, Ravi and Maya, please let us know by 1 July.');if(P){const u=el('div','unsent'),t=el('p');say(t);u.append(t,btn(sent?'Send our changes':'Finish and send',carryOn,true));body.append(u,el('p','q','Or start again'))}const d=el('div','picks');body.append(d);picks(d)}
- else if(n<LAST){const i=n-1,e=E[i],im=el('img');im.src=`e${i}c.webp`;im.alt='';body.append(im);head(e.n,`${e.day}, ${e.t[0][0]}`);let none=R.who[i]?.length===0;const ask=el('p','q');body.append(ask);
-  const box=el('div','names'),on=new Set(R.who[i]||[]),next=btn('',()=>{R.who[i]=[...on].sort();store('ds-draft',R);go(single?LAST:n+1)},true),no=el('button','link nob',`None of us can come to the ${e.n}`),all=btn('All of us',()=>{const full=on.size===people.length;none=false;on.clear();if(!full)people.forEach((p,k)=>on.add(k));keep();draw()});
+ if(n===0){const P=pending();head('Will you be there?',P?'':$('#ask .lead').textContent);if(P){const u=el('div','unsent'),t=el('p');say(t);u.append(t,btn(sent?'Send our changes':'Finish and send',carryOn,true));body.append(u,el('p','q','Or start again'))}const d=el('div','picks');body.append(d);picks(d)}
+ else if(n<LAST){const i=n-1,e=E[i],im=el('img');im.src=`e${e.a}c.webp`;im.alt='';body.append(im);head(e.n,`${e.day}, ${e.t[0][0]}`);let none=R.who[i]?.length===0;const ask=el('p','q');body.append(ask);
+  const box=el('div','names'),on=new Set(R.who[i]||[]),next=btn('',()=>{R.who[i]=[...on].sort();store(KD,R);go(single?LAST:n+1)},true),no=el('button','link nob',`${solo?'I can’t':'None of us can'} come to the ${e.n}`),all=btn('All of us',()=>{const full=on.size===people.length;none=false;on.clear();if(!full)people.forEach((p,k)=>on.add(k));keep();draw()});
   const ps=people.map((p,k)=>{const b=el('button','name');b.type='button';b.append(el('i'),el('span','',p));b.onclick=()=>{none=false;on.has(k)?on.delete(k):on.add(k);keep();draw()};box.append(b);return b});
-  function keep(){R.who[i]=on.size?[...on].sort():null;store('ds-draft',R)}
+  function keep(){R.who[i]=on.size?[...on].sort():null;store(KD,R)}
   function draw(){ps.forEach((b,k)=>b.setAttribute('aria-pressed',on.has(k)));all.textContent=on.size===people.length?'Clear':'All of us';next.textContent=single?'Done':'Next';next.disabled=!on.size&&!none;no.hidden=!!on.size||none;ask.textContent=none?'No one coming. Tap a name to change.':'Who’s coming? Tap each name.'}
   no.type='button';no.onclick=()=>{on.clear();next.disabled=false;next.click()};
-  draw();body.append(box,all);all.classList.add('allb');foot.append(next,no)}
- else if(n===LAST){const yes=any(R);head(yes?'Ready to send?':'We’ll miss you',yes?'Check it’s right, then send.':'Add a note if you’d like to, then send your reply.');if(yes){const ul=el('ul','sum');body.append(ul);summary(ul,R,true);body.append(field('diet','Any allergies or dietary needs?','For example, Maya: no nuts'))}body.append(field('note','A note for Simi and Dipen','Optional'));foot.append(btn('Send our reply',send,true))}
+  draw();body.append(box,all);all.classList.add('allb');all.hidden=solo;foot.append(next,no)}
+ else if(n===LAST){const yes=any(R);head(yes?'Ready to send?':'We’ll miss you',yes?'Check it’s right, then send.':'Add a note if you’d like to, then send your reply.');if(yes){const ul=el('ul','sum');body.append(ul);summary(ul,R,true);body.append(field('diet','Any allergies or dietary needs?','For example, '+people[people.length-1]+': no nuts'))}body.append(field('note','A note for Simi and Dipen','Optional'));foot.append(btn('Send our reply',send,true))}
  else{thanks(body);foot.append(any(R)?btn('Save your dates',()=>cal('yes'),true):btn('Done',shut,true))}
  if(!was){rs.showModal();document.body.classList.add('locked');au.pause();try{history.pushState({rs:1},'');pushed=true}catch{}}
  body.scrollTop=0;(body.querySelector('h2')||body.querySelector('.dh'))?.focus({preventScroll:true})}
 function thanks(box){const yes=any(sent),pic=el('img','tk');pic.src='couplec.webp';pic.alt='';box.append(pic);const h=el('p','script dh','Thank you');h.tabIndex=-1;h.id='rt';box.append(h,el('p','dp',yes?'We’ve got your reply, and we can’t wait to see you. You can change it until 1 July.':'We’ve got your reply. We’ll miss you. If your plans change, you can update it until 1 July.'))}
-function send(){if(R.who.some(w=>!w)){const i=R.who.findIndex(w=>!w);single=true;return go(i+1)}sent=JSON.parse(JSON.stringify(R));store('ds-sent2',sent);store('ds-draft');home();go(LAST+1)}
-const pending=()=>{const d=load('ds-draft');return d&&d.who.some(Boolean)&&JSON.stringify(d)!==JSON.stringify(sent)};
-const carryOn=()=>{R=load('ds-draft')||R;const i=R.who.findIndex(w=>!w);single=false;path='some';go(i<0?LAST:i+1)};$('#finish').onclick=carryOn;
+function send(){if(R.who.some(w=>!w)){const i=R.who.findIndex(w=>!w);single=true;return go(i+1)}sent=JSON.parse(JSON.stringify(R));FM?edit(f=>{f.rep={};E.forEach((e,i)=>f.rep[e.id]=sent.who[i].map(k=>FM.people[k].id));f.diet=sent.diet;f.note=sent.note;f.opened=f.opened||Date.now();f.replied=Date.now()}):store(KS,sent);store(KD);home();go(LAST+1)}
+const pending=()=>{const d=load(KD);return d&&d.who.some(Boolean)&&JSON.stringify(d)!==JSON.stringify(sent)};
+const carryOn=()=>{R=load(KD)||R;const i=R.who.findIndex(w=>!w);single=false;path='some';go(i<0?LAST:i+1)};$('#finish').onclick=carryOn;
 function say(t){t.replaceChildren(el('b','',sent?'Your changes aren’t sent yet.':'Not sent yet.'),sent?' Until you send them, we have your earlier reply.':' Your answers are saved on this phone.')}
 function home(){$('#unsent').hidden=!pending();say($('#ust'));$('#finish').textContent=sent?'Send our changes':'Finish and send';$('#done').classList.toggle('old',!!sent&&pending());$('#ask').hidden=!!sent;$('#done').hidden=!sent;$('#tabr').textContent=sent?'Replied':'Reply';if(!sent)return;const yes=any(sent),d=$('#done');d.querySelector('.dh').textContent='Thank you';d.querySelector('.dp').textContent=yes?'We’ve got your reply, and we can’t wait to see you. You can change it until 1 July.':'We’ve got your reply. We’ll miss you. If your plans change, you can update it until 1 July.';const ul=d.querySelector('.sum');ul.hidden=d.querySelector('[data-cal]').hidden=!yes;summary(ul,sent)}
 function back(){if(step===LAST&&path!=='some'||step===1&&!single)go(0);else if(single&&step<LAST)go(LAST);else go(step-1)}
 let quiet=false,pushed=false;function shut(pop){if(!rs.open)return;rs.close();home();document.body.classList.remove('locked');if(step>LAST)$('#done').focus({preventScroll:true});if(pop!==true&&pushed){quiet=true;try{history.back()}catch{}setTimeout(()=>quiet=false,400)}pushed=false;}
 addEventListener('popstate',()=>{if(quiet||!rs.open)return;if(step>0&&step<=LAST){try{history.pushState({rs:1},'')}catch{}back()}else shut(true)});
 $('#rb').onclick=back;$('#rx').onclick=shut;rs.addEventListener('cancel',e=>{e.preventDefault();step>0&&step<=LAST?back():shut()});rs.addEventListener('close',()=>{if(rs.open)return;document.body.classList.remove('locked');home();if(pushed){pushed=false;history.back()}});
-$('#edit').onclick=()=>{R=pending()?load('ds-draft'):JSON.parse(JSON.stringify(sent));single=false;path='some';go(any(R)?LAST:0)};
+$('#edit').onclick=()=>{R=pending()?load(KD):JSON.parse(JSON.stringify(sent));single=false;path='some';go(any(R)?LAST:0)};
 document.addEventListener('click',e=>{const a=e.target.closest('a[href="#reply"]');if(a&&!sent){e.preventDefault();go(0)}});
 home();
 
@@ -361,6 +375,7 @@ v.addEventListener('waiting',()=>{if(on&&v.currentTime>.1)au.pause()});v.addEven
 function finish(quiet){on=false;clearTimeout(late);const top=$('#top');top.classList.remove('enter');if(!still){void top.offsetWidth;top.classList.add('enter');sign()}page.inert=bar.inert=false;document.body.classList.remove('locked');show.classList.add('gone');if(quiet===true)au.pause();
  else{let n=0;clearInterval(fade);fade=setInterval(()=>{au.volume=Math.max(.45,1-(n+=.02));if(n>.55)clearInterval(fade)},100)}
  setTimeout(()=>{if(on)return;v.pause();show.hidden=true;show.classList.remove('playing','wait');$('#gate .tap').textContent='Tap to open';$('#hush').hidden=au.paused||au.muted},still?50:1500);$('#top').focus({preventScroll:true})}
+const seenIt=()=>FM&&edit(f=>{f.opened=f.opened||Date.now();if(!f.sent.invitation)f.opened=0});$('#open').addEventListener('click',seenIt);$('#skip').addEventListener('click',seenIt);
 $('#open').onclick=()=>still?finish(true):play();$('#skip').onclick=()=>finish(true);$('#end').onclick=()=>finish();
 $('#mute').onclick=e=>{sound=!sound;au.muted=!sound;e.target.textContent=sound?'Sound off':'Sound on';e.target.setAttribute('aria-pressed',!sound)};
 const replay=()=>{scrollTo({top:0,behavior:'instant'});play()};$('#refilm').onclick=()=>replay();$('#hush').onclick=()=>{au.pause();$('#top').focus({preventScroll:true})};['pause','ended'].forEach(n=>au.addEventListener(n,()=>$('#hush').hidden=true));
