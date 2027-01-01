@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8">
-<title>Simmi &amp; Dipan</title>
+<title>Simi &amp; Dipen</title>
 <link rel="icon" href="data:,">
 <meta name="robots" content="noindex,nofollow">
-<meta property="og:title" content="Simmi &amp; Dipan">
+<meta property="og:title" content="Simi &amp; Dipen">
 <meta property="og:description" content="You’re invited.">
 <meta property="og:image" content="https://vikmeasuria-lgtm.github.io/simmi-and-dipan/preview.jpg">
 <meta property="og:url" content="https://vikmeasuria-lgtm.github.io/simmi-and-dipan/">
@@ -190,6 +190,10 @@ footer{text-align:center;padding:20px 20px 130px}
 @media(max-height:600px) and (max-width:760px){#rs .body>img:not(.tk){display:none}}
 .body .unsent{margin:20px 0 0}
 @media(max-height:690px) and (max-width:760px){#rs .body>img:not(.tk){height:10svh}.name{min-height:48px}}
+.ask{margin-top:54px;border-top:1px solid var(--ink);padding-top:22px}.ask h3{font-size:30px}.ask p{margin:6px 0 18px}#qd{text-align:left}#qd h3{outline:0;text-align:center}#qd label{margin-top:16px}#qe{color:#8e1526;font-weight:600;min-height:0;margin-top:8px}#qk{text-align:center;margin:10px 0 6px}#qx{display:block;margin:8px auto 0}
+#done.old .dh,#done.old .dp{display:none}.body .unsent{padding:14px 18px;margin-top:14px}.body .unsent p{margin-bottom:10px}.body .unsent+.q{margin:16px 0 8px}.body .unsent~.picks{margin-top:0}
+@media(max-height:690px) and (max-width:760px){#rs .unsent~.picks{gap:8px}#rs .unsent~.picks .pick{padding:10px 18px}}
+@media(max-height:690px) and (max-width:760px){#rs h2:has(+.unsent){font-size:34px}}
 </style></head><body class="locked">
 <div id="show" role="dialog" aria-label="Your invitation">
  <canvas id="amb" aria-hidden="true"></canvas>
@@ -212,7 +216,7 @@ footer{text-align:center;padding:20px 20px 130px}
   <h1>Dear Mehta family</h1>
   <p class="say s2">We’re getting married, and we’d love you to be there.</p>
   <p class="s3 soft love">With love,</p>
-  <canvas id="sign" width="1100" height="300" role="img" aria-label="Signed, Simmi and Dipan"></canvas>
+  <canvas id="sign" width="1100" height="300" role="img" aria-label="Signed, Simi and Dipen"></canvas>
   <p class="tools s5"><button type="button" class="link" id="refilm">Watch the film</button></p>
   <a class="cue s5" href="#dates">Scroll for dates and times<svg width="22" height="34" viewBox="0 0 22 34" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M11 1v31M3 24l8 8 8-8"/></svg></a>
  </section>
@@ -220,7 +224,7 @@ footer{text-align:center;padding:20px 20px 130px}
   <nav class="glance" aria-label="Your events" id="glance"></nav><p class="act"><a class="btn main" href="#reply">Reply</a><button type="button" class="btn" data-cal="all">Add all to calendar</button></p></section>
  <div class="wrap" id="events"></div>
  <section id="reply" tabindex="-1"><div class="wrap">
-  <div id="unsent" class="unsent" hidden><p><b>Not sent yet.</b> Your answers are saved on this phone.</p><button class="btn main" id="finish">Finish and send</button></div>
+  <div id="unsent" class="unsent" hidden><p id="ust"></p><button class="btn main" id="finish">Finish and send</button></div>
   <div id="ask"><h2>Will you be there?</h2><p class="lead">Asha, Ravi and Maya, please let us know by 1 July.</p><div class="picks" data-picks></div></div>
   <div id="done" tabindex="-1" hidden><p class="script dh"></p><p class="dp"></p><ul class="sum"></ul><div class="row" style="justify-content:flex-start"><button class="btn main" data-cal="yes">Save your dates</button><button class="btn" id="edit">Change our reply</button></div></div>
  </div></section>
@@ -228,12 +232,12 @@ footer{text-align:center;padding:20px 20px 130px}
   <div><dt>Getting there</dt><dd>There’s parking at every venue. On Friday and Saturday a coach leaves the hotel an hour before each start.</dd></div>
   <div><dt>Staying over</dt><dd>We’re holding rooms at the hotel from Thursday to Saturday. Please book by 1 June.</dd></div>
   <div><dt>Access</dt><dd>Every venue is step-free. If a seat near the front or anything else would help, tell us in your note.</dd></div>
-  <div><dt>Questions</dt><dd>Just reply to our WhatsApp message.</dd></div>
- </dl></section>
- <footer><p class="script">Simmi &amp; Dipan</p><button class="link" id="again">Watch the film</button><p class="sample">This is a preview. Names, dates and places are samples, and nothing you send leaves your phone.</p></footer>
+  </dl><div class="ask"><h3>Anything else?</h3><p class="soft" id="asked">Ask us here. We’ll answer on WhatsApp.</p><button type="button" class="btn" id="askb">Ask a question</button></div></section>
+ <footer><p class="script">Simi &amp; Dipen</p><button class="link" id="again">Watch the film</button><p class="sample">This is a preview. Names, dates and places are samples, and nothing you send leaves your phone.</p></footer>
 </main>
 <nav id="bar" aria-label="Invitation"><a href="#dates">Dates</a><a href="#e0">Events</a><a href="#reply" id="tabr">Reply</a></nav>
 <dialog id="rs" aria-labelledby="rt"><div class="top"><button type="button" class="link" id="rb">Back</button><p id="rp" aria-live="polite"></p><button type="button" class="link" id="rx">Close</button></div><div class="body" id="rbody"></div><div class="foot" id="rfoot"></div></dialog>
+<dialog id="qd" aria-labelledby="qt"><h3 id="qt" tabindex="-1">Ask us anything</h3><div id="qf"><label for="qq">Your question</label><textarea id="qq" rows="4" maxlength="400"></textarea><p id="qe" role="alert"></p><button type="button" class="btn main" id="qs">Send</button></div><p class="soft" id="qk" hidden>Thank you. We’ll answer on WhatsApp.</p><button class="link" id="qx">Close</button></dialog>
 <dialog id="cal" aria-labelledby="ct"><h3 id="ct"></h3><p class="soft" id="cs"></p><div id="cb"></div><p id="cm" role="status"></p><button class="link" id="cx">Close</button></dialog>
 <script>
 {
@@ -255,9 +259,9 @@ document.querySelectorAll('.art').forEach(a=>still?a.classList.add('on'):io.obse
 
 /* calendar: UK summer time is one hour ahead of UTC */
 const utc=(d,t)=>new Date(Date.UTC(+d.slice(0,4),d.slice(4,6)-1,+d.slice(6),+t.slice(0,2)-1,+t.slice(2))).toISOString().replace(/[-:]|\.\d+/g,'');
-const info=e=>`${e.t.map(t=>t[0]+'  '+t[1]).join('\n')}\n\nWear: ${e.w}`,tt=e=>`Simmi & Dipan: ${e.n}`;
+const info=e=>`${e.t.map(t=>t[0]+'  '+t[1]).join('\n')}\n\nWear: ${e.w}`,tt=e=>`Simi & Dipen: ${e.n}`;
 const esc=s=>s.replace(/\\/g,'\\\\').replace(/([,;])/g,'\\$1').replace(/\n/g,'\\n');
-const ics=l=>['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Simmi and Dipan//Invitation//EN','CALSCALE:GREGORIAN',...l.flatMap(e=>['BEGIN:VEVENT',`UID:${e.n.toLowerCase()}-${e.d}@simmi-and-dipan`,`DTSTAMP:${utc('20270101','1200')}`,`DTSTART:${utc(e.d,e.s)}`,`DTEND:${utc(e.d,e.e)}`,`SUMMARY:${esc(tt(e))}`,`LOCATION:${esc(e.v)}`,`DESCRIPTION:${esc(info(e))}`,'BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:-P1D',`DESCRIPTION:${esc(tt(e))}`,'END:VALARM','END:VEVENT']),'END:VCALENDAR'].join('\r\n').replace(/[^\r\n]{74}(?=[^\r\n])/g,'$&\r\n ');
+const ics=l=>['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Simi and Dipen//Invitation//EN','CALSCALE:GREGORIAN',...l.flatMap(e=>['BEGIN:VEVENT',`UID:${e.n.toLowerCase()}-${e.d}@simi-and-dipen`,`DTSTAMP:${utc('20270101','1200')}`,`DTSTART:${utc(e.d,e.s)}`,`DTEND:${utc(e.d,e.e)}`,`SUMMARY:${esc(tt(e))}`,`LOCATION:${esc(e.v)}`,`DESCRIPTION:${esc(info(e))}`,'BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:-P1D',`DESCRIPTION:${esc(tt(e))}`,'END:VALARM','END:VEVENT']),'END:VCALENDAR'].join('\r\n').replace(/[^\r\n]{74}(?=[^\r\n])/g,'$&\r\n ');
 const goo=e=>'https://calendar.google.com/calendar/render?action=TEMPLATE&'+new URLSearchParams({text:tt(e),dates:utc(e.d,e.s)+'/'+utc(e.d,e.e),location:e.v,details:info(e)});
 const out=e=>'https://outlook.live.com/calendar/0/deeplink/compose?'+new URLSearchParams({path:'/calendar/action/compose',rru:'addevent',subject:tt(e),startdt:iso(e.d,e.s),enddt:iso(e.d,e.e),location:e.v,body:info(e)});
 const iso=(d,t)=>utc(d,t).replace(/(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)(\d\d)Z/,'$1-$2-$3T$4:$5:$6Z');
@@ -269,12 +273,14 @@ async function save(list,name){const data=ics(list),m=$('#cm');
 function cal(w){const list=w==='all'?E:w==='yes'?E.filter((e,i)=>(sent||R).who[i]?.length):[E[+w]],one=list.length===1;
  $('#ct').textContent=one?list[0].n:`${list.length} events`;$('#cs').textContent=one?`${list[0].day}, ${list[0].t[0][0]}`:/Android/.test(navigator.userAgent)?'Google adds one event at a time':'With a reminder the day before';$('#cm').textContent='';
  const b=$('#cb');b.innerHTML='';
- const droid=/Android/.test(navigator.userAgent),add=(n,u,main)=>{const x=document.createElement(u?'a':'button');x.className='btn'+(main?' main':'');x.textContent=n;if(u){x.href=u;x.target='_blank';x.rel='noopener'}else x.onclick=()=>save(list,one?list[0].n.toLowerCase()+'.ics':'simmi-and-dipan.ics');b.append(x)};
+ const droid=/Android/.test(navigator.userAgent),add=(n,u,main)=>{const x=document.createElement(u?'a':'button');x.className='btn'+(main?' main':'');x.textContent=n;if(u){x.href=u;x.target='_blank';x.rel='noopener'}else x.onclick=()=>save(list,one?list[0].n.toLowerCase()+'.ics':'simi-and-dipen.ics');b.append(x)};
  const file=()=>add(droid?'Other phone calendar':one?'Apple Calendar':'Apple Calendar, all '+list.length,'',!droid),gs=()=>list.forEach((e,i)=>add(one?'Google Calendar':`Add ${e.n} to Google`,goo(e),droid&&i===0));
  if(droid){gs();file()}else{file();gs()}if(one)add('Outlook',out(list[0]));
  $('#cal').showModal()}
 document.addEventListener('click',e=>{const c=e.target.closest('[data-cal]');if(c)cal(c.dataset.cal);const m=e.target.closest('[data-map]');if(m){$('#ct').textContent=E[m.dataset.map].v;$('#cs').textContent='This opens in Maps once the real venue is added.';$('#cb').innerHTML='';$('#cm').textContent='';$('#cal').showModal()}if(e.target===$('#cal'))$('#cal').close()});
 $('#cx').onclick=()=>$('#cal').close();
+$('#askb').onclick=()=>{$('#qf').hidden=false;$('#qk').hidden=true;$('#qe').textContent='';$('#qt').textContent='Ask us anything';$('#qd').showModal();$('#qq').focus()};$('#qx').onclick=()=>$('#qd').close();
+$('#qs').onclick=()=>{const v=$('#qq').value.trim();if(!v){$('#qe').textContent='Please type your question first.';$('#qq').focus();return}$('#qq').value='';$('#qf').hidden=true;$('#qk').hidden=false;$('#qt').textContent='Question sent';$('#qt').focus();$('#asked').textContent='We have your question. We’ll answer on WhatsApp.';$('#askb').textContent='Ask another'};
 
 /* replies: one question, then only what is needed, then check and send */
 const store=(k,o)=>{try{o===undefined?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(o))}catch{}},load=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
@@ -290,14 +296,15 @@ function summary(ul,q,edit){ul.innerHTML='';E.forEach((e,i)=>{const li=el('li'),
 function field(id,label,hint){const d=el('div','field'),l=el('label','',label),t=el('textarea');t.id=id;l.htmlFor=id;t.rows=2;t.value=R[id];t.placeholder=hint;t.oninput=()=>{R[id]=t.value;store('ds-draft',R)};d.append(l,t);return d}
 function head(t,sub){const h=el('h2','',t);h.id='rt';h.tabIndex=-1;body.append(h);if(sub)body.append(el('p','lead',sub));return h}
 function go(n){const was=rs.open;step=n;body.innerHTML='';foot.innerHTML='';$('#rp').textContent=n>0&&n<LAST?`${n} of ${E.length}`:'';$('#rb').style.visibility=n===0||n>LAST?'hidden':'';$('#rx').textContent=n>LAST?'Done':'Close';$('#rx').style.visibility=n>LAST&&!any(R)?'hidden':'';
- if(n===0){head('Will you be there?','Asha, Ravi and Maya, please let us know by 1 July.');if(pending()){const u=el('div','unsent'),t=el('p');t.append(el('b','','Not sent yet.'),' Your answers are saved on this phone.');u.append(t,btn('Finish and send',carryOn,true));body.append(u,el('p','q','Or start again'))}const d=el('div','picks');body.append(d);picks(d)}
+ if(n===0){const P=pending();head('Will you be there?',P?'':'Asha, Ravi and Maya, please let us know by 1 July.');if(P){const u=el('div','unsent'),t=el('p');say(t);u.append(t,btn(sent?'Send our changes':'Finish and send',carryOn,true));body.append(u,el('p','q','Or start again'))}const d=el('div','picks');body.append(d);picks(d)}
  else if(n<LAST){const i=n-1,e=E[i],im=el('img');im.src=`e${i}c.webp`;im.alt='';body.append(im);head(e.n,`${e.day}, ${e.t[0][0]}`);let none=R.who[i]?.length===0;const ask=el('p','q');body.append(ask);
-  const box=el('div','names'),on=new Set(R.who[i]||[]),next=btn('',()=>{R.who[i]=[...on].sort();store('ds-draft',R);go(single?LAST:n+1)},true),no=el('button','link nob',`None of us can come to the ${e.n}`),all=btn('All of us',()=>{const full=on.size===people.length;none=false;on.clear();if(!full)people.forEach((p,k)=>on.add(k));draw()});
-  const ps=people.map((p,k)=>{const b=el('button','name');b.type='button';b.append(el('i'),el('span','',p));b.onclick=()=>{none=false;on.has(k)?on.delete(k):on.add(k);draw()};box.append(b);return b});
-  function draw(){ps.forEach((b,k)=>b.setAttribute('aria-pressed',on.has(k)));all.textContent=on.size===people.length?'Clear':'All of us';next.textContent=single?'Done':'Next';next.disabled=!on.size&&!none;no.hidden=!!on.size||none;ask.textContent=none?'None of you can come. Tap a name to change that.':'Who’s coming? Tap each name.'}
+  const box=el('div','names'),on=new Set(R.who[i]||[]),next=btn('',()=>{R.who[i]=[...on].sort();store('ds-draft',R);go(single?LAST:n+1)},true),no=el('button','link nob',`None of us can come to the ${e.n}`),all=btn('All of us',()=>{const full=on.size===people.length;none=false;on.clear();if(!full)people.forEach((p,k)=>on.add(k));keep();draw()});
+  const ps=people.map((p,k)=>{const b=el('button','name');b.type='button';b.append(el('i'),el('span','',p));b.onclick=()=>{none=false;on.has(k)?on.delete(k):on.add(k);keep();draw()};box.append(b);return b});
+  function keep(){R.who[i]=on.size?[...on].sort():null;store('ds-draft',R)}
+  function draw(){ps.forEach((b,k)=>b.setAttribute('aria-pressed',on.has(k)));all.textContent=on.size===people.length?'Clear':'All of us';next.textContent=single?'Done':'Next';next.disabled=!on.size&&!none;no.hidden=!!on.size||none;ask.textContent=none?'No one coming. Tap a name to change.':'Who’s coming? Tap each name.'}
   no.type='button';no.onclick=()=>{on.clear();next.disabled=false;next.click()};
   draw();body.append(box,all);all.classList.add('allb');foot.append(next,no)}
- else if(n===LAST){const yes=any(R);head(yes?'Ready to send?':'We’ll miss you',yes?'Check it’s right, then send.':'Add a note if you’d like to, then send your reply.');if(yes){const ul=el('ul','sum');body.append(ul);summary(ul,R,true);body.append(field('diet','Any allergies or dietary needs?','For example, Maya: no nuts'))}body.append(field('note','A note for Simmi and Dipan','Optional'));foot.append(btn('Send our reply',send,true))}
+ else if(n===LAST){const yes=any(R);head(yes?'Ready to send?':'We’ll miss you',yes?'Check it’s right, then send.':'Add a note if you’d like to, then send your reply.');if(yes){const ul=el('ul','sum');body.append(ul);summary(ul,R,true);body.append(field('diet','Any allergies or dietary needs?','For example, Maya: no nuts'))}body.append(field('note','A note for Simi and Dipen','Optional'));foot.append(btn('Send our reply',send,true))}
  else{thanks(body);foot.append(any(R)?btn('Save your dates',()=>cal('yes'),true):btn('Done',shut,true))}
  if(!was){rs.showModal();document.body.classList.add('locked');au.pause();try{history.pushState({rs:1},'');pushed=true}catch{}}
  body.scrollTop=0;(body.querySelector('h2')||body.querySelector('.dh'))?.focus({preventScroll:true})}
@@ -305,7 +312,8 @@ function thanks(box){const yes=any(sent),pic=el('img','tk');pic.src='couplec.web
 function send(){if(R.who.some(w=>!w)){const i=R.who.findIndex(w=>!w);single=true;return go(i+1)}sent=JSON.parse(JSON.stringify(R));store('ds-sent2',sent);store('ds-draft');home();go(LAST+1)}
 const pending=()=>{const d=load('ds-draft');return d&&d.who.some(Boolean)&&JSON.stringify(d)!==JSON.stringify(sent)};
 const carryOn=()=>{R=load('ds-draft')||R;const i=R.who.findIndex(w=>!w);single=false;path='some';go(i<0?LAST:i+1)};$('#finish').onclick=carryOn;
-function home(){$('#unsent').hidden=!pending();$('#ask').hidden=!!sent;$('#done').hidden=!sent;$('#tabr').textContent=sent?'Replied':'Reply';if(!sent)return;const yes=any(sent),d=$('#done');d.querySelector('.dh').textContent='Thank you';d.querySelector('.dp').textContent=yes?'We’ve got your reply, and we can’t wait to see you. You can change it until 1 July.':'We’ve got your reply. We’ll miss you. If your plans change, you can update it until 1 July.';const ul=d.querySelector('.sum');ul.hidden=d.querySelector('[data-cal]').hidden=!yes;summary(ul,sent)}
+function say(t){t.replaceChildren(el('b','',sent?'Your changes aren’t sent yet.':'Not sent yet.'),sent?' Until you send them, we have your earlier reply.':' Your answers are saved on this phone.')}
+function home(){$('#unsent').hidden=!pending();say($('#ust'));$('#finish').textContent=sent?'Send our changes':'Finish and send';$('#done').classList.toggle('old',!!sent&&pending());$('#ask').hidden=!!sent;$('#done').hidden=!sent;$('#tabr').textContent=sent?'Replied':'Reply';if(!sent)return;const yes=any(sent),d=$('#done');d.querySelector('.dh').textContent='Thank you';d.querySelector('.dp').textContent=yes?'We’ve got your reply, and we can’t wait to see you. You can change it until 1 July.':'We’ve got your reply. We’ll miss you. If your plans change, you can update it until 1 July.';const ul=d.querySelector('.sum');ul.hidden=d.querySelector('[data-cal]').hidden=!yes;summary(ul,sent)}
 function back(){if(step===LAST&&path!=='some'||step===1&&!single)go(0);else if(single&&step<LAST)go(LAST);else go(step-1)}
 let quiet=false,pushed=false;function shut(pop){if(!rs.open)return;rs.close();home();document.body.classList.remove('locked');if(step>LAST)$('#done').focus({preventScroll:true});if(pop!==true&&pushed){quiet=true;try{history.back()}catch{}setTimeout(()=>quiet=false,400)}pushed=false;}
 addEventListener('popstate',()=>{if(quiet||!rs.open)return;if(step>0&&step<=LAST){try{history.pushState({rs:1},'')}catch{}back()}else shut(true)});
