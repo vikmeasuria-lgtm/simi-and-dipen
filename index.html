@@ -183,11 +183,13 @@ footer{text-align:center;padding:20px 20px 130px}
 @media(min-width:761px){#bar{top:0;bottom:auto;padding:0;border-top:0;border-bottom:1px solid var(--line)}#bar.off{translate:0 -100%}#bar a[aria-current]:after{top:auto;bottom:-1px}html{scroll-padding-top:57px}footer{padding-bottom:60px}
 .dates{padding:clamp(40px,9svh,110px) 0 clamp(40px,8svh,90px)}#count{margin:14px 0 clamp(28px,6svh,70px)}.ev{padding:clamp(20px,5svh,70px) 0;min-height:calc(100svh - 57px)}.art{max-height:min(74svh,680px)}}
 #rs .foot .btn:disabled{background:#e4dad0;border-color:#e4dad0;color:#6a5f57;cursor:default}.nob{display:block;margin:6px auto 0;min-height:44px}.nob[hidden]{display:none}#rs .foot:has(.nob){min-height:134px}
-#unsent{border:1px solid #1a1512;border-left-width:5px;border-radius:6px;padding:18px 20px;margin-bottom:30px}#unsent p{margin:0 0 12px}#unsent[hidden]{display:none}
+.unsent{border:1px solid #1a1512;border-left-width:5px;border-radius:6px;padding:18px 20px;margin-bottom:30px}.unsent p{margin:0 0 12px}#unsent[hidden]{display:none}
 #e3 .art{aspect-ratio:863/690}#e3 .art img{object-fit:cover;object-position:50% 100%}
 @media(max-width:760px){.dates{padding-bottom:96px}#e0 .art{height:clamp(11svh,calc(100svh - 560px),330px)}#e1 .art{height:clamp(11svh,calc(100svh - 600px),300px)}#e3 .art{height:clamp(11svh,calc(100svh - 552px),330px)}.act .btn:not(.main){background:none;color:var(--ink)}}
 @media(max-height:690px) and (max-width:760px){#rs textarea{min-height:48px;height:48px}.sum li{min-height:44px}.field{margin-top:12px}#rs .foot{min-height:0}}
 @media(max-height:600px) and (max-width:760px){#rs .body>img:not(.tk){display:none}}
+.body .unsent{margin:20px 0 0}
+@media(max-height:690px) and (max-width:760px){#rs .body>img:not(.tk){height:10svh}.name{min-height:48px}}
 </style></head><body class="locked">
 <div id="show" role="dialog" aria-label="Your invitation">
  <canvas id="amb" aria-hidden="true"></canvas>
@@ -218,7 +220,7 @@ footer{text-align:center;padding:20px 20px 130px}
   <nav class="glance" aria-label="Your events" id="glance"></nav><p class="act"><a class="btn main" href="#reply">Reply</a><button type="button" class="btn" data-cal="all">Add all to calendar</button></p></section>
  <div class="wrap" id="events"></div>
  <section id="reply" tabindex="-1"><div class="wrap">
-  <div id="unsent" hidden><p><b>Not sent yet.</b> Your answers are saved on this phone.</p><button class="btn main" id="finish">Finish and send</button></div>
+  <div id="unsent" class="unsent" hidden><p><b>Not sent yet.</b> Your answers are saved on this phone.</p><button class="btn main" id="finish">Finish and send</button></div>
   <div id="ask"><h2>Will you be there?</h2><p class="lead">Asha, Ravi and Maya, please let us know by 1 July.</p><div class="picks" data-picks></div></div>
   <div id="done" tabindex="-1" hidden><p class="script dh"></p><p class="dp"></p><ul class="sum"></ul><div class="row" style="justify-content:flex-start"><button class="btn main" data-cal="yes">Save your dates</button><button class="btn" id="edit">Change our reply</button></div></div>
  </div></section>
@@ -228,7 +230,7 @@ footer{text-align:center;padding:20px 20px 130px}
   <div><dt>Access</dt><dd>Every venue is step-free. If a seat near the front or anything else would help, tell us in your note.</dd></div>
   <div><dt>Questions</dt><dd>Just reply to our WhatsApp message.</dd></div>
  </dl></section>
- <footer><p class="script">Simmi &amp; Dipan</p><button class="link" id="again">Watch the film</button><p class="sample">Concept: names, dates, times and places are samples, and replies stay on your own device.</p></footer>
+ <footer><p class="script">Simmi &amp; Dipan</p><button class="link" id="again">Watch the film</button><p class="sample">This is a preview. Names, dates and places are samples, and nothing you send leaves your phone.</p></footer>
 </main>
 <nav id="bar" aria-label="Invitation"><a href="#dates">Dates</a><a href="#e0">Events</a><a href="#reply" id="tabr">Reply</a></nav>
 <dialog id="rs" aria-labelledby="rt"><div class="top"><button type="button" class="link" id="rb">Back</button><p id="rp" aria-live="polite"></p><button type="button" class="link" id="rx">Close</button></div><div class="body" id="rbody"></div><div class="foot" id="rfoot"></div></dialog>
@@ -288,7 +290,7 @@ function summary(ul,q,edit){ul.innerHTML='';E.forEach((e,i)=>{const li=el('li'),
 function field(id,label,hint){const d=el('div','field'),l=el('label','',label),t=el('textarea');t.id=id;l.htmlFor=id;t.rows=2;t.value=R[id];t.placeholder=hint;t.oninput=()=>{R[id]=t.value;store('ds-draft',R)};d.append(l,t);return d}
 function head(t,sub){const h=el('h2','',t);h.id='rt';h.tabIndex=-1;body.append(h);if(sub)body.append(el('p','lead',sub));return h}
 function go(n){const was=rs.open;step=n;body.innerHTML='';foot.innerHTML='';$('#rp').textContent=n>0&&n<LAST?`${n} of ${E.length}`:'';$('#rb').style.visibility=n===0||n>LAST?'hidden':'';$('#rx').textContent=n>LAST?'Done':'Close';$('#rx').style.visibility=n>LAST&&!any(R)?'hidden':'';
- if(n===0){head('Will you be there?','Asha, Ravi and Maya, please let us know by 1 July.');const d=el('div','picks');body.append(d);picks(d)}
+ if(n===0){head('Will you be there?','Asha, Ravi and Maya, please let us know by 1 July.');if(pending()){const u=el('div','unsent'),t=el('p');t.append(el('b','','Not sent yet.'),' Your answers are saved on this phone.');u.append(t,btn('Finish and send',carryOn,true));body.append(u,el('p','q','Or start again'))}const d=el('div','picks');body.append(d);picks(d)}
  else if(n<LAST){const i=n-1,e=E[i],im=el('img');im.src=`e${i}c.webp`;im.alt='';body.append(im);head(e.n,`${e.day}, ${e.t[0][0]}`);let none=R.who[i]?.length===0;const ask=el('p','q');body.append(ask);
   const box=el('div','names'),on=new Set(R.who[i]||[]),next=btn('',()=>{R.who[i]=[...on].sort();store('ds-draft',R);go(single?LAST:n+1)},true),no=el('button','link nob',`None of us can come to the ${e.n}`),all=btn('All of us',()=>{const full=on.size===people.length;none=false;on.clear();if(!full)people.forEach((p,k)=>on.add(k));draw()});
   const ps=people.map((p,k)=>{const b=el('button','name');b.type='button';b.append(el('i'),el('span','',p));b.onclick=()=>{none=false;on.has(k)?on.delete(k):on.add(k);draw()};box.append(b);return b});
@@ -302,12 +304,12 @@ function go(n){const was=rs.open;step=n;body.innerHTML='';foot.innerHTML='';$('#
 function thanks(box){const yes=any(sent),pic=el('img','tk');pic.src='couplec.webp';pic.alt='';box.append(pic);const h=el('p','script dh','Thank you');h.tabIndex=-1;h.id='rt';box.append(h,el('p','dp',yes?'We’ve got your reply, and we can’t wait to see you. You can change it until 1 July.':'We’ve got your reply. We’ll miss you. If your plans change, you can update it until 1 July.'))}
 function send(){if(R.who.some(w=>!w)){const i=R.who.findIndex(w=>!w);single=true;return go(i+1)}sent=JSON.parse(JSON.stringify(R));store('ds-sent2',sent);store('ds-draft');home();go(LAST+1)}
 const pending=()=>{const d=load('ds-draft');return d&&d.who.some(Boolean)&&JSON.stringify(d)!==JSON.stringify(sent)};
-$('#finish').onclick=()=>{R=load('ds-draft')||R;const i=R.who.findIndex(w=>!w);single=false;path='some';go(i<0?LAST:i+1)};
+const carryOn=()=>{R=load('ds-draft')||R;const i=R.who.findIndex(w=>!w);single=false;path='some';go(i<0?LAST:i+1)};$('#finish').onclick=carryOn;
 function home(){$('#unsent').hidden=!pending();$('#ask').hidden=!!sent;$('#done').hidden=!sent;$('#tabr').textContent=sent?'Replied':'Reply';if(!sent)return;const yes=any(sent),d=$('#done');d.querySelector('.dh').textContent='Thank you';d.querySelector('.dp').textContent=yes?'We’ve got your reply, and we can’t wait to see you. You can change it until 1 July.':'We’ve got your reply. We’ll miss you. If your plans change, you can update it until 1 July.';const ul=d.querySelector('.sum');ul.hidden=d.querySelector('[data-cal]').hidden=!yes;summary(ul,sent)}
 function back(){if(step===LAST&&path!=='some'||step===1&&!single)go(0);else if(single&&step<LAST)go(LAST);else go(step-1)}
 let quiet=false,pushed=false;function shut(pop){if(!rs.open)return;rs.close();home();document.body.classList.remove('locked');if(step>LAST)$('#done').focus({preventScroll:true});if(pop!==true&&pushed){quiet=true;try{history.back()}catch{}setTimeout(()=>quiet=false,400)}pushed=false;}
 addEventListener('popstate',()=>{if(quiet||!rs.open)return;if(step>0&&step<=LAST){try{history.pushState({rs:1},'')}catch{}back()}else shut(true)});
-$('#rb').onclick=back;$('#rx').onclick=shut;rs.addEventListener('cancel',e=>{e.preventDefault();step>0&&step<=LAST?back():shut()});rs.addEventListener('close',()=>document.body.classList.remove('locked'));
+$('#rb').onclick=back;$('#rx').onclick=shut;rs.addEventListener('cancel',e=>{e.preventDefault();step>0&&step<=LAST?back():shut()});rs.addEventListener('close',()=>{if(rs.open)return;document.body.classList.remove('locked');home();if(pushed){pushed=false;history.back()}});
 $('#edit').onclick=()=>{R=pending()?load('ds-draft'):JSON.parse(JSON.stringify(sent));single=false;path='some';go(any(R)?LAST:0)};
 document.addEventListener('click',e=>{const a=e.target.closest('a[href="#reply"]');if(a&&!sent){e.preventDefault();go(0)}});
 home();
@@ -348,7 +350,7 @@ $('#open').onclick=()=>still?finish(true):play();$('#skip').onclick=()=>finish(t
 $('#mute').onclick=e=>{sound=!sound;au.muted=!sound;e.target.textContent=sound?'Sound off':'Sound on';e.target.setAttribute('aria-pressed',!sound)};
 const replay=()=>{scrollTo({top:0,behavior:'instant'});play()};$('#refilm').onclick=()=>replay();$('#hush').onclick=()=>{au.pause();$('#top').focus({preventScroll:true})};['pause','ended'].forEach(n=>au.addEventListener(n,()=>$('#hush').hidden=true));
 // the music bows out as the events begin
-new IntersectionObserver(x=>{if(!x[0].isIntersecting||on||au.paused)return;clearInterval(fade);let g=au.volume;fade=setInterval(()=>{g-=.04;if(g<=0||on){clearInterval(fade);if(!on)au.pause()}else au.volume=g},120)},{rootMargin:'0px 0px -45% 0px'}).observe($('#e0'));
+new IntersectionObserver(x=>{if(!x[0].isIntersecting||on||au.paused)return;clearInterval(fade);let g=au.volume;fade=setInterval(()=>{g-=.04;if(g<=0||on){clearInterval(fade);if(!on)au.pause()}else au.volume=g},120)},{rootMargin:'0px 0px -45% 0px'}).observe($('#events'));
 $('#again').onclick=replay;
 document.addEventListener('visibilitychange',()=>{if(document.hidden){au.pause();if(on)v.pause()}else if(on)v.play().catch(()=>{})});
 addEventListener('resize',fit);fit();page.inert=bar.inert=true;
